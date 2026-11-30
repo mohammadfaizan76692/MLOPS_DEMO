@@ -1,0 +1,8 @@
+prepare:
+  test_size: 0.2        # 20% of rows go to the test set
+
+train:
+  max_iter: 200         # number of boosting rounds (trees)
+  learning_rate: 0.1    # how big each correction step is
+  max_depth: 6          # how deep each tree can grow
+  seed: 42              # fixed randomness → same result every run

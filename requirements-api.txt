@@ -1,0 +1,9 @@
+mlflow-skinny==3.18.0        # small MLflow: can LOAD models, no server/UI (smaller Docker image)
+scikit-learn==1.9.1          # the ML library the model was built with
+pandas==3.1.1
+numpy==2.5.5
+fastapi==0.165.0             # web framework for the API
+uvicorn[standard]==0.55.0    # the web server that runs FastAPI
+prometheus-fastapi-instrumentator==8.1.0   # adds /metrics for monitoring
+pydantic==2.14.4             # validates request data
+skops==0.16.0                # safe model file format MLflow uses for sklearn
