@@ -1,0 +1,21 @@
+stages:
+  prepare:
+    cmd: python src/prepare.py          # command to run
+    deps:                               # inputs: if any changes → rerun
+      - data/raw                        # the whole raw folder (tracked by data/raw.dvc)
+      - src/prepare.py
+    params:
+      - prepare                         # the "prepare:" section of params.yaml
+    outs:
+      - data/processed                  # outputs: DVC caches these
+
+  train:
+    cmd: python src/train.py
+    deps:
+      - data/processed                  # ← output of "prepare" = this stage runs after it
+      - src/train.py
+    params:
+      - train
+    metrics:
+      - metrics.json:
+          cache: false                  # small file, keep it in Git
