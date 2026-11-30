@@ -15,11 +15,11 @@ stages:
     params:
       params.yaml:
         prepare:
-          test_size: 0.2
+          test_size: 0.3
     outs:
     - path: data/processed
       hash: md5
-      md5: b474f77208f5f79909a121a3696d0b23.dir
+      md5: f9c3a7a7c813505ac8f964123b5bec88.dir
       size: 121877
       nfiles: 2
   train:
@@ -27,7 +27,7 @@ stages:
     deps:
     - path: data/processed
       hash: md5
-      md5: b474f77208f5f79909a121a3696d0b23.dir
+      md5: f9c3a7a7c813505ac8f964123b5bec88.dir
       size: 121877
       nfiles: 2
     - path: src/train.py
@@ -37,11 +37,11 @@ stages:
     params:
       params.yaml:
         train:
-          c: 1.0
-          max_iter: 1000
+          c: 0.8
+          max_iter: 500
           seed: 42
     outs:
     - path: metrics.json
       hash: md5
-      md5: c3f8313d0975788e44c71a3d42d61150
-      size: 164
+      md5: 10ec8950db5cd4d7d6bcb76ea62c4988
+      size: 163

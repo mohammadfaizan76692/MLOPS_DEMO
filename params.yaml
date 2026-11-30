@@ -1,7 +1,7 @@
 prepare:
-  test_size: 0.2
+  test_size: 0.3
 
 train:
-  c: 1.0
-  max_iter: 1000
+  c: 0.8
+  max_iter: 500
   seed: 42
