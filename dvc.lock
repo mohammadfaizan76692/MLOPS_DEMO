@@ -1,0 +1,47 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: 87fa63c65b7f8fd3b1fb88d683a56342.dir
+      size: 123554
+      nfiles: 1
+    - path: src/prepare.py
+      hash: md5
+      md5: ddf2b41412f6556519e3d221b2eb243d
+      size: 962
+    params:
+      params.yaml:
+        prepare:
+          test_size: 0.2
+    outs:
+    - path: data/processed
+      hash: md5
+      md5: b474f77208f5f79909a121a3696d0b23.dir
+      size: 121877
+      nfiles: 2
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/processed
+      hash: md5
+      md5: b474f77208f5f79909a121a3696d0b23.dir
+      size: 121877
+      nfiles: 2
+    - path: src/train.py
+      hash: md5
+      md5: a9e6fcccf1a61dbfb71582c0640fc4c4
+      size: 6411
+    params:
+      params.yaml:
+        train:
+          c: 1.0
+          max_iter: 1000
+          seed: 42
+    outs:
+    - path: metrics.json
+      hash: md5
+      md5: c3f8313d0975788e44c71a3d42d61150
+      size: 164
