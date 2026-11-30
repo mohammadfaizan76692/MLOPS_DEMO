@@ -13,6 +13,7 @@ def main():
     parser.add_argument("--fraction", type = float,default = 1.0, help ="share of rows")
     fraction = parser.parse_args().fraction
     data = load_breast_cancer(as_frame=True).frame
+    data.insert(0, "id", range(len(data)))
 
     if fraction < 1.0:
         data = data.sample(frac=fraction, random_state=42)
