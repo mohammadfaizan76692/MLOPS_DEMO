@@ -1,0 +1,11 @@
+{
+  "model_name": "cancer-model",
+  "model_version": "1",
+  "run_id": "a93a189a43c7411191ee19a7703c40e2",
+  "roc_auc": 0.9927378358750908,
+  "accuracy": 0.9826086956521739,
+  "f1": 0.9876543209876543,
+  "data_version": "87fa63c65b7f8fd3b1fb88d683a56342.dir",
+  "git_commit": "8bf308f",
+  "exported_at": "2026-12-01T02:53:58+00:00"
+}
